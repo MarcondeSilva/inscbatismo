@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Ficha de Inscrição Batismo</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+  body {
+    background: linear-gradient(180deg, #eef6fb, #f4f4f4);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Segoe UI", sans-serif;
+    padding: 20px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 420px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    border: 1px solid #ddd;
+    background: #fff;
+  }
+
+  .card-header-custom {
+    background-color: #004d99;
+    color: #fff;
+    border-radius: 12px 12px 0 0;
+    padding: 14px 12px;
+    text-align: center;
+  }
+
+  .card-header-custom img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin-bottom: 6px;
+  }
+
+  h5.title { margin: 0; font-weight: 700; }
+  small.subtitle { color: #d9e9ff; display: block; margin-top: 4px; }
+
+  label {
+    color: #004d99;
+    font-weight: 600;
+    font-size: 12px;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .form-control.custom, .form-select.custom {
+    background-color: #f0f4fb;
+    border: 1px solid #cfe0fb;
+    font-weight: 400;
+    color: #333;
+  }
+
+  .form-control.custom::placeholder {
+    color: #aaa;
+    font-style: italic;
+  }
+
+  .submit-button {
+    background-color: #004d99;
+    color: #fff;
+    border: none;
+    font-weight: 700;
+    padding: 10px;
+    border-radius: 8px;
+  }
+
+  .submit-button:hover { background-color: #003366; }
+
+  .id-box {
+    text-align: right;
+    font-weight: 600;
+    color: #004d99;
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+
+  .error-msg {
+    color: #b00020;
+    font-size: 12px;
+    display: none;
+    margin-top: 4px;
+  }
+
+  input.is-invalid, select.is-invalid {
+    border-color: #b00020 !important;
+    background: #fff6f6;
+  }
+
+  .modal-content {
+    border-radius: 12px;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .spinner-border { width: 3rem; height: 3rem; }
+  #mensagem { text-align: center; margin-top: 12px; font-weight: 700; }
+
+  .footer-date {
+    text-align: right;
+    font-size: 11px;
+    color: #666;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="card-header-custom">
+      <img src="logo.png" alt="Logo">
+      <h5 class="title">Igreja Evangélica Assembleia de Deus</h5>
+      <small class="subtitle">Ministério Internacional Paz e Vida</small>
+    </div>
+
+    <div class="p-3">
+      <div class="id-box" id="idDisplay">ID...</div>
+
+      <form id="batismoForm" novalidate>
+        <div class="mb-2">
+          <label for="batizando">Nome batizando:</label>
+          <input id="batizando" name="batizando" class="form-control custom" placeholder="NOME DO CANDIDATO AO BATISMO" required>
+          <div class="error-msg" id="err-batizando">Campo obrigatório</div>
+        </div>
+
+        <div class="row g-2">
+          <div class="col-6">
+            <label for="cong">Congregação:</label>
+            <input id="cong" name="cong" class="form-control custom" placeholder="ADPAZ PLANALTO" required>
+            <div class="error-msg" id="err-cong">Campo obrigatório</div>
+          </div>
+          <div class="col-6">
+            <label for="tel">Tel/Whatsapp:</label>
+            <input id="tel" name="tel" class="form-control custom" placeholder="84 99999 0000" required>
+            <div class="error-msg" id="err-tel">Formato inválido</div>
+          </div>
+        </div>
+
+        <div class="mb-2 mt-2">
+          <label for="end">Endereço:</label>
+          <input id="end" name="end" class="form-control custom" placeholder="RUA ONDE MORA E CIDADE" required>
+          <div class="error-msg" id="err-end">Campo obrigatório</div>
+        </div>
+
+        <div class="row g-2">
+          <div class="col-6">
+            <label for="nasc">Nascimento</label>
+            <input id="nasc" name="nasc" class="form-control custom" placeholder="DD/MM/AAAA" required>
+            <div class="error-msg" id="err-nasc">Data inválida</div>
+          </div>
+          <div class="col-6">
+            <label for="estad">Etado Civil</label>
+            <select id="estad" name="estad" class="form-select custom" required>
+              <option value="" selected disabled>Selecione...</option>
+              <option>Solteiro(a)</option>
+              <option>Casado(a)</option>
+              <option>Divorciado(a)</option>
+              <option>União Estável</option>
+              <option>Viúvo(a)</option>
+            </select>
+            <div class="error-msg" id="err-estad">Selecione uma opção</div>
+          </div>
+        </div>
+
+        <div class="mb-2 mt-2">
+          <label for="email">EMAIL</label>
+          <input id="email" name="email" type="email" class="form-control custom" placeholder="exemplo@dominio.com">
+          <div class="error-msg" id="err-email">Email inválido</div>
+        </div>
+
+        <div class="row g-2">
+          <div class="col-6">
+            <label for="vest">Tamanho Vestuário</label>
+            <select id="vest" name="vest" class="form-select custom" required>
+              <option value="" selected disabled>Selecione...</option>
+              <option>Pequeno</option>
+              <option>Médio</option>
+              <option>Grande</option>
+              <option>Extra Grande</option>
+            </select>
+            <div class="error-msg" id="err-vest">Selecione uma opção</div>
+          </div>
+
+          <div class="col-6">
+            <label for="nece">Necessidade Especial:</label>
+            <select id="nece" name="nece" class="form-select custom" required>
+              <option value="" selected disabled>Selecione...</option>
+              <option>Psicomotora</option>
+              <option>Auditiva</option>
+              <option>Visual</option>
+              <option>Física</option>
+              <option>Nenhuma</option>
+            </select>
+            <div class="error-msg" id="err-nece">Selecione uma opção</div>
+          </div>
+        </div>
+
+        <div class="mb-2 mt-2">
+          <label for="obs">OBS</label>
+          <input id="obs" name="obs" class="form-control custom" placeholder="Observações (opcional)">
+        </div>
+
+        <input type="hidden" id="idField" name="id">
+
+        <button type="submit" class="btn submit-button w-100 mt-2">REGISTRAR INSCRIÇÃO</button>
+      </form>
+
+      <div id="mensagem"></div>
+      <div class="footer-date" id="footerDate"></div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="envioModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div id="spinnerDiv">
+          <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div>
+          <p class="mt-2 mb-0">⏳ Enviando inscrição...</p>
+        </div>
+        <div id="successDiv" style="display:none;"><h4 class="text-success">✅ Inscrição registrada com sucesso!</h4></div>
+        <div id="errorDiv" style="display:none;"><h5 class="text-danger">❌ Ocorreu um erro. Tente novamente.</h5></div>
+      </div>
+    </div>
+  </div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+const WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxFsPq4YE7LHt3PoDgmcmNXsPcvBIfMN6W62hTLL9dd0_nXKIOyZkcAF67oAhjCvDcOlw/exec";
+
+const form = document.getElementById('batismoForm');
+const idDisplay = document.getElementById('idDisplay');
+const idField = document.getElementById('idField');
+const footerDate = document.getElementById('footerDate');
+
+function pad(n, size){ return String(n).padStart(size,'0'); }
+
+function nextLocalSequence(){
+  const key = 'batizado_seq_v1';
+  let v = parseInt(localStorage.getItem(key) || '0',10);
+  v = v + 1;
+  localStorage.setItem(key, String(v));
+  return v;
+}
+
+function gerarID(){
+  const seq = pad(nextLocalSequence(),3);
+  const now = new Date();
+  const data = now.getFullYear() + pad(now.getMonth()+1,2) + pad(now.getDate(),2);
+  const id = `ID${seq}${data}`;
+  idDisplay.textContent = id;
+  idField.value = id;
+}
+
+function capitalizeInput(el){
+  el.value = el.value.toLowerCase().replace(/(^|\s)\S/g, s => s.toUpperCase());
+}
+
+function formatTel(e){
+  let v = e.target.value.replace(/\D/g,'').slice(0,11);
+  if(v.length <= 10) v = v.replace(/^(\d{2})(\d{0,4})(\d{0,4})/, (_,a,b,c)=> a + (b? ' '+b : '') + (c? ' '+c : ''));
+  else v = v.replace(/^(\d{2})(\d{0,5})(\d{0,4})/, (_,a,b,c)=> a + (b? ' '+b : '') + (c? ' '+c : ''));
+  e.target.value = v.trim();
+  const digits = v.replace(/\D/g,'');
+  return (digits.length === 10 || digits.length === 11);
+}
+
+function validateDateStr(str){
+  const m = str.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if(!m) return false;
+  const d = parseInt(m[1]), mo = parseInt(m[2])-1, y = parseInt(m[3]);
+  const date = new Date(y,mo,d);
+  const now = new Date();
+  return date && date <= now && date.getDate()===d && date.getMonth()===mo && date.getFullYear()===y;
+}
+
+function updateFooter(){
+  const now = new Date();
+  const dd = String(now.getDate()).padStart(2,'0');
+  const mm = String(now.getMonth()+1).padStart(2,'0');
+  const yyyy = now.getFullYear();
+  const hh = String(now.getHours()).padStart(2,'0');
+  const min = String(now.getMinutes()).padStart(2,'0');
+  footerDate.textContent = `${dd}/${mm}/${yyyy} ${hh}:${min}h`;
+}
+
+// ====== VALIDAÇÃO DE CAMPOS VAZIOS ======
+function validarFormulario() {
+  let valido = true;
+  
+  // Campos obrigatórios (todos exceto email e obs)
+  const camposObrigatorios = [
+    { id: 'batizando', erroId: 'err-batizando', tipo: 'texto' },
+    { id: 'cong', erroId: 'err-cong', tipo: 'texto' },
+    { id: 'tel', erroId: 'err-tel', tipo: 'telefone' },
+    { id: 'end', erroId: 'err-end', tipo: 'texto' },
+    { id: 'nasc', erroId: 'err-nasc', tipo: 'data' },
+    { id: 'estad', erroId: 'err-estad', tipo: 'select' },
+    { id: 'vest', erroId: 'err-vest', tipo: 'select' },
+    { id: 'nece', erroId: 'err-nece', tipo: 'select' }
+  ];
+
+  // Resetar estados de erro
+  camposObrigatorios.forEach(campo => {
+    const elemento = document.getElementById(campo.id);
+    const erroElemento = document.getElementById(campo.erroId);
+    
+    elemento.classList.remove('is-invalid');
+    erroElemento.style.display = 'none';
+  });
+
+  // Validar cada campo obrigatório
+  camposObrigatorios.forEach(campo => {
+    const elemento = document.getElementById(campo.id);
+    const erroElemento = document.getElementById(campo.erroId);
+    const valor = elemento.value.trim();
+
+    if (campo.tipo === 'select') {
+      if (!valor) {
+        elemento.classList.add('is-invalid');
+        erroElemento.style.display = 'block';
+        valido = false;
+      }
+    } else if (campo.tipo === 'telefone') {
+      const digits = valor.replace(/\D/g, '');
+      if (!valor || digits.length < 10) {
+        elemento.classList.add('is-invalid');
+        erroElemento.style.display = 'block';
+        valido = false;
+      }
+    } else if (campo.tipo === 'data') {
+      if (!valor || !validateDateStr(valor)) {
+        elemento.classList.add('is-invalid');
+        erroElemento.style.display = 'block';
+        valido = false;
+      }
+    } else { // texto
+      if (!valor) {
+        elemento.classList.add('is-invalid');
+        erroElemento.style.display = 'block';
+        valido = false;
+      }
+    }
+  });
+
+  // Validar email apenas se preenchido
+  const email = document.getElementById('email').value.trim();
+  const errEmail = document.getElementById('err-email');
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    document.getElementById('email').classList.add('is-invalid');
+    errEmail.style.display = 'block';
+    valido = false;
+  }
+
+  return valido;
+}
+
+gerarID();
+updateFooter();
+setInterval(updateFooter,60000);
+
+['batizando','cong','end'].forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener('input', ()=> capitalizeInput(el));
+});
+
+document.getElementById('tel').addEventListener('input', e=>formatTel(e));
+document.getElementById('nasc').addEventListener('input', e=>{
+  let v = e.target.value.replace(/\D/g,'').slice(0,8);
+  if(v.length > 4) v = v.slice(0,2) + '/' + v.slice(2,4) + '/' + v.slice(4);
+  else if(v.length > 2) v = v.slice(0,2) + '/' + v.slice(2);
+  e.target.value = v;
+});
+
+const envioModal = new bootstrap.Modal(document.getElementById('envioModal'));
+const spinnerDiv = document.getElementById('spinnerDiv');
+const successDiv = document.getElementById('successDiv');
+const errorDiv = document.getElementById('errorDiv');
+
+form.addEventListener('submit', async (ev)=>{
+  ev.preventDefault();
+  
+  // Validar formulário antes do envio
+  if (!validarFormulario()) {
+    return; // Impede o envio se houver campos inválidos
+  }
+  
+  spinnerDiv.style.display='block';
+  successDiv.style.display='none';
+  errorDiv.style.display='none';
+  envioModal.show();
+
+  try{
+    const resp = await fetch(WEBAPP_URL,{method:'POST',body:new FormData(form)});
+    spinnerDiv.style.display='none';
+    if(resp.ok){
+      successDiv.style.display='block';
+      form.reset();
+      gerarID();
+      setTimeout(()=>envioModal.hide(),2000);
+    }else{
+      errorDiv.style.display='block';
+      setTimeout(()=>envioModal.hide(),2000);
+    }
+  }catch{
+    spinnerDiv.style.display='none';
+    errorDiv.style.display='block';
+    setTimeout(()=>envioModal.hide(),2000);
+  }
+});
+
+// ====== Enter pula para o próximo campo ======
+document.addEventListener("DOMContentLoaded", () => {
+  const campos = Array.from(document.querySelectorAll(
+    "#batismoForm input, #batismoForm select, #batismoForm textarea, #batismoForm button"
+  ));
+
+  campos.forEach((campo, i) => {
+    campo.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        const proximo = campos[i + 1];
+        if (proximo) proximo.focus();
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
